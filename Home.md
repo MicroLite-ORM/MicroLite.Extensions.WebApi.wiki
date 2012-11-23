@@ -23,7 +23,7 @@ You can then load the extension in your application start-up:
            ...
     }
 
-The extension includes a controller `MicroLiteApiController` which defines an `ISession` proeprty called `Session`. Inherit your controllers from `MicroLiteController`.
+The extension includes a controller `MicroLiteApiController` which defines an `ISession` proeprty called `Session`. Inherit your controllers from `MicroLiteApiController`.
 
     public class CustomerController : MicroLiteApiController
     {
