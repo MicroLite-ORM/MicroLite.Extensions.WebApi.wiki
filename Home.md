@@ -49,3 +49,5 @@ The attribute will ensure that a new `ISession` is created and assigned to the `
 If you want to opt out of the auto transaction management, simply initialize the attribute and set the property to false.
 
     [MicroLiteSession(AutoManageTransaction = false)]
+
+Check out the [WebApi](http://microliteorm.wordpress.com/tag/webapi/) posts on the MicroLite Blog for further information.
