@@ -1,3 +1,11 @@
+### 2.1.0
+Released 21st May 2013
+
+* Built against MicroLite 3.1.1
+* [#6 - Simplify use of extension by registering action filter](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/issues/6)
+
+***
+
 ### 2.0.0
 Released: 6th January 2013
 
