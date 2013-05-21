@@ -23,6 +23,8 @@ You can then load the extension in your application start-up:
            ...
     }
 
+As of version 2.1.0 of the extension, the `MicroLiteSessionAttribute` will be registered in the global filters by default. If you _do not_ want this to happen, use the overload `.WithWebApi(registerGlobalFilter: false)`.
+
 The extension includes a controller `MicroLiteApiController` which defines an `ISession` proeprty called `Session`. Inherit your controllers from `MicroLiteApiController`.
 
     public class CustomerController : MicroLiteApiController
