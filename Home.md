@@ -1,55 +1,46 @@
-Welcome to the MicroLite.Extensions.WebApi wiki!
-
-## _Ok, what is it?_
-MicroLite.Extensions.Mvc is an extension to the MicroLite ORM Framework which allows simple integration of MicroLite within an ASP.NET WebApi application.
-
-## _Great! how do I use it?_
-In order to use the WebApi extensions, you first need to install it via NuGet `Install-Package MicroLite.Extensions.WebApi`.
+MicroLite.Extensions.WebApi is an extension to the MicroLite ORM Framework which allows simple integration of MicroLite within an ASP.NET WebApi application. It can be installed via NuGet `Install-Package MicroLite.Extensions.WebApi`.
 
 You can then load the extension in your application start-up:
 
     protected void Application_Start()
     {
-        ... // common mvc startup, register routes etc.
+        ... // common start-up, register routes etc.
 
-        // Load the extension for WebApi
+        // Load extensions first
         Configure
            .Extensions() // If you are also using a logging extension, that should be loaded first.
            .WithWebApi();
 
-        // Create the session factory...
+        // Then create the session factory...
         Configure
            .Fluently()
            ...
     }
 
-As of version 2.1.0 of the extension, the `MicroLiteSessionAttribute` will be registered in the global filters by default. If you _do not_ want this to happen, use the overload `.WithWebApi(registerGlobalFilter: false)`.
+When `.WithWebApi()` is called to load the extension, a `MicroLiteSessionAttribute` will be created with all default values and added to `GlobalConfiguration.Configuration.Filters`. This saves you having to apply it to each controller or action where you want an `ISession`/`IReadOnlySession` to be configured. If you _do not_ want this to happen, use the overload `.WithWebApi(registerGlobalFilter: false)`.
 
-The extension includes a controller `MicroLiteApiController` which defines an `ISession` proeprty called `Session`. Inherit your controllers from `MicroLiteApiController`.
+The extension includes 2 controllers, `MicroLiteApiController` and `MicroLiteReadOnlyApiController` which define an `ISession` or `IReadOnlySession` property called `Session`.
 
-    public class CustomerController : MicroLiteApiController
+    public class CustomerApiController : MicroLiteApiController // This will provide an ISession
     {
         ...
     }
 
-The extension also includes an `ActionFilterAttribute` called `MicroLiteSessionAttribute`. This can be applied to specific methods on your controller if only certain actions require an `ISession` or to the controller class if all methods require an `ISession`.
-
-    [HttpPost]
-    [MicroLiteSession]
-    public Customer Put(int id, Customer customer)
+    public class OrderApiController : MicroLiteReadOnlyApiController // This will provide an IReadOnlySession
     {
         ...
     }
 
-or
+If you don't want to or can't for some reason inherit from the MicroLite controllers, you can implement `MicroLite.Infrastructure.IHaveSession` or `MicroLite.Infrastructure.IHaveReadOnlySession` directly.
 
-    [MicroLiteSession]
-    public class CustomerController : MicroLiteApiController
+The `MicroLiteSessionAttribute` is an `ActionFilterAttribute` which specifies the connection name and transaction behavior. It will ensure that a new `ISession`/`IReadOnlySession` is created and assigned to the `Session` property of the controller before a method is called. It will also begin a transaction. Once the method has completed, it will either commit the transaction or if an exception was thrown within the method, it will roll the transaction back.
 
-The attribute will ensure that a new `ISession` is created and assigned to the `Session` property of the controller before a method is called. It will also begin a transaction. Once the method has completed, it will either commit the transaction or if an exception was thrown within the method, it will roll the transaction back.
-
-If you want to opt out of the auto transaction management, simply initialize the attribute and set the property to false.
+If you have a `MicroLiteSessionAttribute` registered in `GlobalConfiguration.Configuration.Filters` (either by `.WithWebApi()` or manually added), you can still override its behavior for a specific controller or action by applying the attribute directly to it. For example, if you want to opt out of the auto transaction management for an action, simply initialize the attribute and set the property to false.
 
     [MicroLiteSession(AutoManageTransaction = false)]
+    public HttpResponseMessage Post(Order order)
+    {
+        ...
+    }
 
 Check out the [WebApi](http://microliteorm.wordpress.com/tag/webapi/) posts on the MicroLite Blog for further information.
