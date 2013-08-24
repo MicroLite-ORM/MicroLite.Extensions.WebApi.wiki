@@ -1,3 +1,13 @@
+### 3.0.0
+Released 24th Aug 2013
+
+* Added a MicroLiteApiController which can do CRUD operations
+* Added a MicroLiteApiController which supports OData queries
+
+Built against MicroLite 4.0.0
+
+***
+
 ### 2.1.1
 Released 22nd May 2013
 
