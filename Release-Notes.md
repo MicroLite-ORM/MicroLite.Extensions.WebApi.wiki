@@ -1,3 +1,21 @@
+### 3.0.3
+Released 26th Oct 2013
+
+* Added support for the `tolower()` and `toupper()` functions in the `$filter` query option.
+
+Built against MicroLite 4.0.0 and Net.Http.WebApi.OData 1.0.2
+
+***
+
+### 3.0.1
+Released 18th Sep 2013
+
+* Moved OData parser into a separate library ([Net.Http.WebApi.OData](https://github.com/TrevorPilley/Net.Http.WebApi.OData)
+
+Built against MicroLite 4.0.0 and Net.Http.WebApi.OData 1.0.0
+
+***
+
 ### 3.0.0
 Released 24th Aug 2013
 
