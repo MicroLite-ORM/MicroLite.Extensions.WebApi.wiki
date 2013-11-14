@@ -25,7 +25,7 @@ _If you don't want to use the defaults, set the properties on WebApiConfiguratio
 
 ## Configuration Settings
 
-The `WebApiConfigurationSettings` class exposes a number of properties which help define the behavior of the extension.
+The `WebApiConfigurationSettings` class exposes properties which help define the behaviour of the extension.
 
 * RegisterGlobalMicroLiteSessionAttribute - indicates whether to register a `MicroLiteSessionAttribute` in the `GlobalConfiguration.Configuration.Filters` is one is not already registered (defaults to true).
 * RegisterGlobalValidateModelNotNullAttribute - indicates whether to register a `ValidateModelNotNullAttribute` in the `GlobalConfiguration.Configuration.Filters` is one is not already registered (defaults to true).
