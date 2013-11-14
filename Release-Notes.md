@@ -1,3 +1,12 @@
+### 3.0.4
+Released: 14th November 2013
+
+* Added some debug logging
+
+Built against MicroLite 4.0.0 and Net.Http.WebApi.OData 1.0.3
+
+***
+
 ### 3.0.3
 Released 26th Oct 2013
 
