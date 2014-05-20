@@ -36,3 +36,7 @@ public class CustomerApiController : MicroLiteApiController<Customer, int>
     }
 }
 ```
+
+The functionality is always opt-in, in order to utilise it you simply create a public method with a return type of `HttpResponseMessage` and call the relevant protected method supplied by the base class.
+
+The approach makes it easy for you to specify which behaviour you want in a particular controller and also works with the WebApi help page project.
