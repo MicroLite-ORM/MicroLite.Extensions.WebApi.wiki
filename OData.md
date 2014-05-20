@@ -125,3 +125,5 @@ public CustomerController()
 ```
 
 You can also specify the `AllowedFunctions` and `AllowedQueryOptions`. By default, all supported functions and query options are allowed.
+
+Also read the [WebApi OData filtering](http://microliteorm.wordpress.com/2013/09/06/webapi-odata-filtering/) page on the blog to see how to specify the data type for values in an OData query.
