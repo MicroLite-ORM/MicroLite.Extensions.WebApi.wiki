@@ -6,7 +6,7 @@ In order to use the WebApi extension for the MicroLite ORM framework, you need t
 
 ## Configuring the Extension
 
-In the `WebApiConfig` class in the `App_Start` folder of your project, register the action filters. Only add the ones you want based upon the behaviour they introduce.
+In the `WebApiConfig` class in the `App_Start` folder of your WebApi project, register the action filter(s) (_only add the ones you want based upon the behaviour they introduce_):
 
     public static void Register(HttpConfiguration config)
     {
@@ -21,10 +21,10 @@ In the `WebApiConfig` class in the `App_Start` folder of your project, register 
 
 See the following pages for further details about the attributes:
 
-* [ValidateModelNotNullAttribute](https://github.com/TrevorPilley/MicroLite/wiki/ValidateModelNotNullAttribute)
-* [ValidateModelStateAttribute](https://github.com/TrevorPilley/MicroLite/wiki/ValidateModelStateAttribute)
-* [MicroLiteSessionAttribute](https://github.com/TrevorPilley/MicroLite/wiki/MicroLiteSessionAttribute)
-* [AutoManageTransactionAttribute](https://github.com/TrevorPilley/MicroLite/wiki/AutoManageTransactionAttribute)
+* [ValidateModelNotNullAttribute](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/ValidateModelNotNullAttribute)
+* [ValidateModelStateAttribute](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/ValidateModelStateAttribute)
+* [MicroLiteSessionAttribute](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/MicroLiteSessionAttribute)
+* [AutoManageTransactionAttribute](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/AutoManageTransactionAttribute)
 
 Create a `MicroLiteConfig` class in your `App_Start` folder using the following template:
 
@@ -63,4 +63,10 @@ Call the `MicroLiteConfig` from the application start method in your `Global.asa
 
 ## Configure your Controllers
 
-The  implement `IHaveSession` or `IHaveReadOnlySession` - either directly or by inheriting from the `MicroLiteApiController` or `MicroLiteReadOnlyApiController`.
+The last thing to do is configure your controllers so that the extension can provide a session and manage the transaction for you.
+
+See the [Controllers](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/Controllers) page for further details.
+
+## OData Support
+
+The WebApi extension also provides support for OData queries, see the [OData](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/OData) page for further details.
