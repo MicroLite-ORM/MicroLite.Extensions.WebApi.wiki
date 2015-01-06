@@ -1,16 +1,46 @@
-As mentioned above, the extension works around the `IHaveSession` or `IHaveReadOnlySession` interfaces which are defined in the MicroLite.Infrastructure namespace. You can implement the interface in 2 ways, either directly:
+The easiest way to get started is to inherit your controller from the `MicroLiteApiController `. This will give you a `Session` property which is an `IAsyncSession` (.NET 4.5 + MVC 5) or `ISession` (.NET 4.0 + MVC 4).
 
 ```csharp
-public class CustomerApiController : ApiController, ISession
+public class CustomerApiController : MicroLiteApiController
 ```
 
-Or by inheriting from the base controllers supplied in the extension:
+_(There is also a `MicroLiteReadOnlyApiController` if you only want access to an `IAsyncReadOnlySession`/`IReadOnlySession`)_.
+
+You can then use the Session to communicate with the database (the examples below assume all the attributes have been registered, hence the lack of null and model state checks):
+
+### .NET 4.5 + MVC 5 Examples
 
 ```csharp
-public class CustomerApiController : MicroLiteApiController // or MicroLiteReadOnlyApiController
+public async Task<Customer> Get(int id)
+{
+    return await this.Session.SingleAsync<Customer>(id);
+}
 ```
 
-The extension also includes a `MicroLiteApiController<T>` class which provides the basic CRUD methods with minimal code (_the example below is based upon all action filters being registered - hence the lack of if not null & model state validation code_):
+```csharp
+public async Task Post(Customer customer)
+{
+    await this.Session.UpdateAsync(customer);
+}
+```
+
+### .NET 4.0 + MVC 4 Examples
+
+```csharp
+public Customer Get(int id)
+{
+    return this.Session.Single<Customer>(id);
+}
+```
+
+```csharp
+public void Post(Customer customer)
+{
+    this.Session.Update(customer);
+}
+```
+
+The extension also includes a `MicroLiteApiController<T>` class which provides the basic CRUD methods with minimal code (_the example below is based upon all action filters being registered - hence the lack of null checks & model state validation code_):
 
 ```csharp
 public class CustomerApiController : MicroLiteApiController<Customer, int>
