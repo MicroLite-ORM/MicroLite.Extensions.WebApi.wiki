@@ -2,7 +2,7 @@ The `AutoManageTransactionAttribute` will ensure that a transaction is begun for
 
 It will then ensure that the transaction is either rolled back or committed depending on whether the action results in an exception being thrown or not.
 
-If you have registered an `AutoManageTransactionAttribute` in the global filters collection, there may be times when you may want to manually manage the transaction so it is easy to opt out per action:
+If you have registered an `AutoManageTransactionAttribute` in the global filters collection, there may be times when you may want to manually manage the transaction so it is easy to opt out per controller:
 
 ```csharp
 // Will affect all methods in the controller
@@ -10,7 +10,7 @@ If you have registered an `AutoManageTransactionAttribute` in the global filters
 public class CustomerController : MicroLiteApiController { ... }
 ```
 
-or per controller:
+or per action:
 
 ```csharp
 // Will only affect individual methods
