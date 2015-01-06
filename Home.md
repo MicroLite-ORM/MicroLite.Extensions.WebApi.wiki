@@ -32,19 +32,19 @@ Create a `MicroLiteConfig` class in your `App_Start` folder using the following 
     {
         public static void ConfigureConnection()
         {
-            // Load any MicroLite extensions
-            Configure
-                .Extensions() // if you are also using a logging extension, register it first
-                .WithWebApi();
-        }
-
-        public static void ConfigureExtensions()
-        {
             // Create session factories for any connections
             Configure
                 .Fluently()
                 .For...Connection("ConnectionName")
                 .CreateSessionFactory();
+        }
+
+        public static void ConfigureExtensions()
+        {
+            // Load any MicroLite extensions
+            Configure
+                .Extensions() // if you are also using a logging extension, register it first
+                .WithWebApi();
         }
     }
 
@@ -70,3 +70,5 @@ See the [Controllers](https://github.com/TrevorPilley/MicroLite.Extensions.WebAp
 ## OData Support
 
 The WebApi extension also provides support for OData queries, see the [OData](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/OData) page for further details.
+
+Also, check out the [WebApi](http://microliteorm.wordpress.com/tag/WebApi/) tag on the MicroLite Blog.
