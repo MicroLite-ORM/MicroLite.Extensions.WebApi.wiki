@@ -1,4 +1,12 @@
-The `AutoManageTransactionAttribute` will ensure that a transaction is begun for the session provided to a controller if it inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IHaveAsyncSession`/`IHaveAsyncReadOnlySession` (.NET 4.5 + WebApi 2) `IHaveSession`/`IHaveReadOnlySession` (.NET 4.0 + WebApi) prior to an action being called.
+### .NET 4.5 + WebApi 2
+
+The `AutoManageTransactionAttribute` will ensure that an action is wrapped in a transaction if your controller inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IHaveAsyncSession`/`IHaveAsyncReadOnlySession`.
+
+### .NET 4.0 + WebApi
+
+The `AutoManageTransactionAttribute` will ensure that an action is wrapped in a transaction if your controller inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IHaveSession`/`IHaveReadOnlySession`.
+
+***
 
 It will then ensure that the transaction is either rolled back or committed depending on whether the action results in an exception being thrown or not.
 
