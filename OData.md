@@ -61,6 +61,66 @@ Return all customers with the surname Smith who joined after 1st Jan 2010:
 URI /api/customer?$filter=Joined gt datetime'2010-01-01' and Surname eq 'Smith'
 ```
 
+MicroLite.Extensions.WebApi currently supports the following filter options:
+
+##### Logical Operators
+
+- [x] eq
+- [x] ne
+- [x] gt
+- [x] ge
+- [x] lt
+- [x] le
+- [x] and
+- [x] or
+- [x] not (_from 6.2.0 onwards_)
+
+##### Arithmetic Operators
+
+- [x] add
+- [x] sub
+- [x] mul
+- [x] div
+- [x] mod
+
+#### Grouping Operators
+
+- [x] `()` Precedence Grouping (_from 6.2.0 onwards_)
+
+##### String Functions
+
+- [x] substringof
+- [x] endswith
+- [x] startswith
+- [ ] length
+- [ ] indexof
+- [x] replace
+- [x] substring
+- [x] tolower
+- [x] toupper
+- [x] trim (_from 6.2.0 onwards_)
+- [ ] concat
+
+##### Date Functions
+
+- [x] year
+- [x] month
+- [x] day
+- [ ] hour
+- [ ] minute
+- [ ] second
+
+##### Math Functions
+
+- [ ] round
+- [ ] floor
+- [ ] ceiling
+
+##### Type Functions
+
+- [ ] IsOf
+- [ ] Cast
+
 ### $skip/$top
 
 $skip and $top can be used to constrain the number of results returned to implement paging:
