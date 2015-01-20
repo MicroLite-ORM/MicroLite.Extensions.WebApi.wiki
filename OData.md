@@ -112,9 +112,9 @@ MicroLite.Extensions.WebApi currently supports the following filter options:
 
 ##### Math Functions
 
-- [ ] round
-- [ ] floor
-- [ ] ceiling
+- [x] round (_from 6.2.0 onwards_)
+- [x] floor (_from 6.2.0 onwards_)
+- [x] ceiling (_from 6.2.0 onwards_)
 
 ##### Type Functions
 
