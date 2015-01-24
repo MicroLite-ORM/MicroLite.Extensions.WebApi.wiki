@@ -73,7 +73,7 @@ MicroLite.Extensions.WebApi currently supports the following filter options:
 - [x] le
 - [x] and
 - [x] or
-- [x] not (_from 6.2.0 onwards_)
+- [x] not
 
 ##### Arithmetic Operators
 
@@ -85,7 +85,7 @@ MicroLite.Extensions.WebApi currently supports the following filter options:
 
 #### Grouping Operators
 
-- [x] `()` Precedence Grouping (_from 6.2.0 onwards_)
+- [x] `()` Precedence Grouping
 
 ##### String Functions
 
@@ -98,7 +98,7 @@ MicroLite.Extensions.WebApi currently supports the following filter options:
 - [x] substring
 - [x] tolower
 - [x] toupper
-- [x] trim (_from 6.2.0 onwards_)
+- [x] trim
 - [ ] concat
 
 ##### Date Functions
@@ -112,9 +112,9 @@ MicroLite.Extensions.WebApi currently supports the following filter options:
 
 ##### Math Functions
 
-- [x] round (_from 6.2.0 onwards_)
-- [x] floor (_from 6.2.0 onwards_)
-- [x] ceiling (_from 6.2.0 onwards_)
+- [x] round
+- [x] floor
+- [x] ceiling
 
 ##### Type Functions
 
