@@ -2,6 +2,20 @@ The MicroLite WebApi Extension also adds support for OData Queries by providing 
 
 If you want to enable it, simply derive your controller from the `MicroLiteODataApiController<T>` class:
 
+### .NET 4.5 + WebApi 2 Example
+
+```csharp
+public class CustomerApiController : MicroLiteODataApiController<Customer, int>
+{
+    public Task<HttpResponseMessage> Get(ODataQueryOptions queryOptions)
+    {
+        return this.GetEntityResponseAsync(queryOptions);
+    }
+}
+```
+
+### .NET 4.0 + WebApi Examples
+
 ```csharp
 public class CustomerApiController : MicroLiteODataApiController<Customer, int>
 {
