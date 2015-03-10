@@ -56,12 +56,12 @@ public class CustomerApiController : MicroLiteApiController<Customer, int>
         return this.DeleteEntityResponseAsync(id);
     }
 
-    public Task<HttpResponseMessage>Get(int id)
+    public Task<HttpResponseMessage> Get(int id)
     {
         return this.GetEntityResponseAsync(id);
     }
 
-    public Task<HttpResponseMessage>Post(Customer entity)
+    public Task<HttpResponseMessage> Post(Customer entity)
     {
         return this.PostEntityResponseAsync(entity);
     }
