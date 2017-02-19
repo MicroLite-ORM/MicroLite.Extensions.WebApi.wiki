@@ -1,10 +1,4 @@
-### .NET 4.5 + WebApi 2
-
 The `AutoManageTransactionAttribute` will ensure that an action is wrapped in a transaction if your controller inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IHaveAsyncSession`/`IHaveAsyncReadOnlySession`.
-
-### .NET 4.0 + WebApi
-
-The `AutoManageTransactionAttribute` will ensure that an action is wrapped in a transaction if your controller inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IHaveSession`/`IHaveReadOnlySession`.
 
 ***
 
