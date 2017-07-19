@@ -32,6 +32,6 @@ See the [Controllers](https://github.com/TrevorPilley/MicroLite.Extensions.WebAp
 
 ## OData Support
 
-The WebApi extension also provides support for OData queries, see the [OData](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi/wiki/OData) page for further details.
+The OData extension adds support for OData queries, see the [OData](https://github.com/TrevorPilley/MicroLite.Extensions.WebApi.OData/wiki) extension for further details.
 
 Also, check out the [WebApi](http://microliteorm.wordpress.com/tag/WebApi/) tag on the MicroLite Blog.
