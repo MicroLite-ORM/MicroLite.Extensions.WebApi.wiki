@@ -1,4 +1,4 @@
-The `AutoManageTransactionAttribute` will ensure that an action is wrapped in a transaction if your controller inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IHaveAsyncSession`/`IHaveAsyncReadOnlySession`.
+The `AutoManageTransactionAttribute` will ensure that an action is wrapped in a transaction if your controller inherits from `MicroLiteController`/`MicroLiteReadOnlyController` or implements `IAsyncSession`/`IHaveReadOnlySession`.
 
 ***
 
